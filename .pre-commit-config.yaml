@@ -17,13 +17,13 @@ repos:
         args: ['--baseline', '.secrets.baseline']
 
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.19.3
+    rev: v4.20.1
     hooks:
       - id: commitizen
         stages: [commit-msg]
 
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 0.39.0
+    rev: 0.40.0
     hooks:
       - id: check-jsonschema
         name: Validate OpenCode config against the upstream OpenCode schema
@@ -43,7 +43,7 @@ repos:
         name: Validate OpenCode agent definitions
         entry: python3 scripts/check-agent-frontmatter.py
         language: python
-        additional_dependencies: [PyYAML==6.0.3, json5==0.17.3]
+        additional_dependencies: [PyYAML==6.0.4, json5==0.17.3]
         pass_filenames: false
         always_run: true
       - id: check-opencode-mem-config
@@ -64,7 +64,7 @@ repos:
         name: Test agent frontmatter and specialist roster
         entry: python -B -m unittest discover -s tests -p test_agent_frontmatter.py
         language: python
-        additional_dependencies: [PyYAML==6.0.3, json5==0.17.3]
+        additional_dependencies: [PyYAML==6.0.4, json5==0.17.3]
         pass_filenames: false
         always_run: true
       - id: check-mcp-routing

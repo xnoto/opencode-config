@@ -13,6 +13,8 @@ package-lock.json
 # Local artifacts
 *.log
 .claude/
+/plugin/git-ai.ts
+/plugins/git-ai.ts
 
 # Skills symlinked by chezmoi run_after_ script (from anthropics/skills)
 # Native skills (e.g. skill-smith/) are committed directly and not ignored

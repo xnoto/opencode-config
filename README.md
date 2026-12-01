@@ -55,6 +55,20 @@ the full diff, acceptance criteria, repository guidance, ownership/consumer map,
 and available validation results; return ranked findings and remaining gates."
 Do not ask a tool-denied reviewer to discover that evidence itself.
 
+## Git AI on OpenCode V2
+
+The global config includes a fallback for Git AI v1.7.7. On a workstation with
+Git AI already installed at `~/.git-ai/bin/git-ai`, the fallback restores OpenCode
+attribution after replacing the OpenCode config checkout. It does not install
+Git AI, change Git settings, or configure other agents. If the upstream installer
+has generated `plugins/git-ai.ts` (or its legacy `plugin/` equivalent), that
+plugin takes precedence so edits are not tracked twice. Do not commit the
+installer-generated file.
+
+After rollout, restart OpenCode and verify an AI edit in an approved work
+repository with `git-ai status`. The fallback does not restore the Git-side
+integration if that was separately removed.
+
 ## Validation and delivery
 
 The existing `Lint` workflow runs pre-commit on PRs and main pushes. The existing
