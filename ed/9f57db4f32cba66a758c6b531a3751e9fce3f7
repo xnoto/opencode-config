@@ -1,0 +1,39 @@
+plugins/git-ai-fallback.ts
+  s_61262942d91d39::t_a42b58222ac86d 1-6,8-28
+  s_61262942d91d39::t_527629825c1c39 7
+.gitignore
+  s_61262942d91d39::t_527629825c1c39 16-17
+tests/git-ai-fallback.test.ts
+  s_61262942d91d39::t_a488d692e7495e 27-39,41-42
+  s_61262942d91d39::t_5fa87bd65da6e7 1-26,40,43-46
+README.md
+  s_61262942d91d39::t_527629825c1c39 58,71
+  s_61262942d91d39::t_a42b58222ac86d 59-70
+scripts/vendor-git-ai.py
+  s_61262942d91d39::t_a42b58222ac86d 1-6,8,11-37
+  s_61262942d91d39::t_2a4c55175b772a 7,9-10
+.pre-commit-config.yaml
+  s_61262942d91d39::t_ca95cb0ac5e8e6 20,26,46,67
+vendor/git-ai/LICENSE
+  s_61262942d91d39::t_9965e55d113cab 1-202
+vendor/git-ai/opencode.ts
+  s_61262942d91d39::t_3e6698353c6ced 1-683
+vendor/git-ai/README.md
+  s_61262942d91d39::t_785c2244027f89 1-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ed9f57db4f32cba66a758c6b531a3751e9fce3f7",
+  "prompts": {},
+  "sessions": {
+    "s_61262942d91d39": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dcce61768ffe8IKN4R4XrhPK9t",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "xnoto <steven@makeitwork.cloud>"
+    }
+  }
+}
