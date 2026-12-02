@@ -7,6 +7,12 @@
     "opencode-models-discovery"
   ],
   "provider": {
+    "amazon-bedrock": {
+      "options": {
+        "profile": "staging",
+        "region": "us-east-2"
+      }
+    },
     "cursor-acp": {
       "name": "Cursor ACP",
       "npm": "@ai-sdk/openai-compatible",
