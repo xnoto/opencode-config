@@ -1,0 +1,19 @@
+opencode.jsonc
+  s_e94950c46774ad::t_08179b00ccf44c 10-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7c2878dc71a8c3fa3556d7942a0fa5f916a4a6cf",
+  "prompts": {},
+  "sessions": {
+    "s_e94950c46774ad": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dcbebd32fffefwMu01Y04XXZ2E",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "xnoto <steven@makeitwork.cloud>"
+    }
+  }
+}
