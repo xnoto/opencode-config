@@ -1,5 +1,7 @@
 # AGENTS.md
 
+- When you open a GitHub pull request, including a draft, assign it to `xnoto` in the Assignees field.
+
 ## Source selection (all tool-capable agents)
 
 Select the source before choosing how to reduce its output. This table is the
