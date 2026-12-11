@@ -197,7 +197,7 @@ migration is requested; native V2 uses different server and permission shapes.
 
 ## apify routing
 
-Use Apify only when ordinary research cannot deliver the structured result. Check pricing and approval before running a paid Actor, search for a suitable Actor, verify its input schema, and bound the run and dataset reads (apply price and radius filters when relevant). Never send credentials, private URLs, or account cookies.
+Use Apify only when ordinary research cannot deliver the structured result. Check pricing and approval before running a paid Actor, search for a suitable Actor, verify its input schema, and bound the run and dataset reads (apply price and radius filters when relevant). Send only generic buyer/research queries to Apify. Never send credentials, private URLs, or account cookies.
 
 Prefer a dedicated Actor exposed by the live catalog; otherwise use `search-actors`, `fetch-actor-details`, then `call-actor`. Paginate dataset reads as needed.
 
