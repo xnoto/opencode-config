@@ -1,6 +1,11 @@
 # AGENTS.md
 
-- When you open a GitHub pull request, including a draft, assign it to `xnoto` in the Assignees field.
+## Shared operating policy
+
+- Keep ordinary read-only work within the requested scope and budget. Before a consequential action (merge, publication, deployment, live mutation, privilege change, sensitive transfer, or spend beyond the agreed budget), show the operation, exact target, material effects, and destination if applicable. Obtain approval for that action before executing it. Stop if the target or authority is unresolved. Never use a fallback to bypass a denial, an approval gate, or the intended identity or environment.
+- Keep always-loaded guidance to rules that change decisions. Load workflow details on demand from the relevant skill or authoritative document. Shared policy should produce the same decisions across Claude Code, Codex, and OpenCode; keep only necessary native tool, identity, or capability differences in client-specific guidance.
+- For consequential tooling and controlled evaluations, report only the metadata needed to explain the result: effective client/config revision when known, route and target scope, fallback, approval outcome, and validation status. Mark unknowns explicitly. Do not retain or publish raw prompts, tool arguments or results, private payloads, or secrets; do not enable telemetry merely to produce this summary.
+- Open every GitHub PR as a **draft** and assign it to `xnoto`. Do not request review or mark it ready until the change is reviewable and all applicable CI for the current PR revision has passed. Keep it draft if expected CI is pending, failing, blocked, or missing; verify whether CI applies before treating no checks as intentional. If none applies, say **no CI configured for this change**, not **CI passed**. If CI only runs after the PR is marked ready, report the blocker rather than bypassing the gate. Readiness and review do not authorize merge, publication, or deployment.
 
 ## Source selection (all tool-capable agents)
 
@@ -51,10 +56,9 @@ Editing this checkout does not update installed files or the running session.
 
 ## Required skill loading
 
-- If the `skill` tool is available, tool-capable agents must load `context-mode`
-  and `context7` at the start of the session before substantive work. The seven
-  supplied-material specialists below are exempt. A loaded skill does not make
-  its integration available.
+- Load `context7` when library or framework documentation is needed.
+- Load `context-mode` before substantial output processing or context-mode execution.
+- If discovery is unavailable, read the respective installed `skills/<name>/SKILL.md` relative to this file. If the relevant policy cannot be loaded, disclose the limitation and use the authorized dedicated task tool rather than context-mode execution. The supplied-material specialists below do not load skills. A skill grants no permissions.
 
 ## MCP routing
 
@@ -189,23 +193,13 @@ migration is requested; native V2 uses different server and permission shapes.
 
 ## Codebase Memory routing
 
-- `codebase-memory` is a local, derived code-discovery index served by the gateway. Use it only for repositories below `~/git`, and index each repository explicitly rather than indexing the parent directory.
-- The checked-in global server definition is enabled. Project restrictions and runtime availability can differ; inspect the live catalog and index status before relying on it. Do not create or refresh an index without the applicable confirmation.
-- Keep shared graph-artifact persistence disabled so repository source is not modified. The index can be stale or incomplete: verify exact local text with native reads, and remote facts using the GitHub and Git routing above. An index result is not authorization to write to the repository.
-- The server has no credentials or OAuth flow. Its index updates local derived state, so preserve the normal confirmation boundary for tool calls that are not purely read-only.
+`codebase-memory` is a local, derived code-discovery index served by the workstation gateway. Use it only for individual repositories below `~/git`; never index the parent directory. Ask before first-time indexing or an explicit manual reindex. Existing indexes may refresh automatically without per-refresh approval. Keep shared graph-artifact persistence disabled. Check the live tool and index status before relying on results. Verify exact local text with native file reads and remote text or freshness-critical facts through the authorized GitHub/Git route. An index result is not authorization to write.
 
 ## apify routing
 
-- Use Apify as a last resort for structured listings that ordinary research
-  cannot deliver, not as a general search tool. Actor runs can incur charges and
-  produce bulk datasets; observe applicable approvals and check pricing before running one.
-- Prefer relevant dedicated Actor tools exposed by the live catalog; do not
-  assume an Actor is pinned. Otherwise use bounded `search-actors`, then
-  `fetch-actor-details` to check the input schema before `call-actor`.
-- Use the Actor's actual limit fields, and price or radius filters where
-  relevant. Do not start an unbounded run. Request only the necessary dataset
-  rows and paginate when needed.
-- Never put credentials, private URLs, or personal account cookies into actor inputs. Searches go out as generic buyer/research queries only.
+Use Apify only when ordinary research cannot deliver the structured result. Check pricing and approval before running a paid Actor, search for a suitable Actor, verify its input schema, and bound the run and dataset reads (apply price and radius filters when relevant). Never send credentials, private URLs, or account cookies.
+
+Prefer a dedicated Actor exposed by the live catalog; otherwise use `search-actors`, `fetch-actor-details`, then `call-actor`. Paginate dataset reads as needed.
 
 ## parallel-search routing
 
