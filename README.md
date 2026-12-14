@@ -62,6 +62,22 @@ the full diff, acceptance criteria, repository guidance, ownership/consumer map,
 and available validation results; return ranked findings and remaining gates."
 Do not ask a tool-denied reviewer to discover that evidence itself.
 
+## Hatch DevOps plugin
+
+The global OpenCode V2 config requires `hatch-devops` from the private
+`Hatch1fy/hatch-agentic-coding` repository. It follows `main` and installs
+only the `plugins/hatch-devops` package, not the Hatch bundle or `hatch-mcp`.
+OpenCode checks the branch for updates; installation and updates need Git
+credentials authorized for the Hatch repository.
+
+After applying the config, check `opencode plugin list` and confirm the
+`hatch-devops` agent is available in a fresh session. If `~/.opencode` is a
+symlink to the retired `opencode-toolkit` checkout, unlink it so the old
+agents and skills are no longer discovered, then verify again. Do not remove
+a real directory or an unrelated link. Where names overlap with this repo's
+supplied-material specialists, preserve those local definitions and verify
+which agent is active before relying on it.
+
 ## Git AI on OpenCode V2
 
 The global config includes a fallback for Git AI v1.7.7. On a workstation with
